@@ -165,9 +165,12 @@
     statusPill: statusPill,
     currentPath: currentPath,
   };
+  window.DrydockUI.paintChipLabel = function (data) {
+    if (!data) return '对账';
+    return (
+      (data.paint && data.paint.chip) ||
+      (data.reconcile && data.reconcile.chip) ||
+      '对账'
+    );
+  };
 })();
-/* paint chip hook */
-export function paintChipLabel(data) {
-  if (!data) return '口径已齐';
-  return (data.paint && data.paint.chip) || data.edge_chip || '口径已齐';
-}

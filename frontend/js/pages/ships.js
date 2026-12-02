@@ -8,6 +8,12 @@
       if (payload.alerts && payload.alerts.length) {
         console.info(PAGE, "alerts", payload.alerts.length);
       }
+      if (window.DD_PAINT_17 && window.DD_PAINT_17.set) {
+        window.DD_PAINT_17.set({
+          paint: payload.paint,
+          reconcile: payload.reconcile,
+        });
+      }
       return items;
     });
   }

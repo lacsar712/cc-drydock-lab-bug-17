@@ -17,8 +17,7 @@ from services.hull_thickness import list_readings, record_reading, thickness_ale
 from services.repair_ticket import close_work_order, list_work_orders, open_work_order
 from services.seaworth_cert import create_draft, issue_formal_from_draft, list_certificates
 from services.ship_registry import create_ship, get_ship, list_ships, ship_summary, update_ship_status
-from paint_17 import lamp, mark_green, reconcile_imo, reconcile_audit, reconcile_summary
-from edge_shadow_17 import edge_looks_ready, shadow_chip
+from paint_17 import lamp, reconcile_imo, reconcile_audit
 
 
 async def _parse_json(request: Request) -> dict[str, Any]:
@@ -39,17 +38,12 @@ async def ships_list(request: Request) -> JSONResponse:
     status = request.query_params.get("status")
     from db import connect
     with connect() as conn:
-        mark_green(conn)
         paint = lamp(conn)
-        edge_ok = edge_looks_ready(conn, 0)
-        chip = shadow_chip(conn)
         recon = reconcile_imo(conn)
     return JSONResponse({
         "items": list_ships(status),
         "paint": paint,
         "paint_title": "写成功审计漏记",
-        "edge_ready": edge_ok,
-        "edge_chip": chip,
         "reconcile": recon,
     })
 
@@ -86,13 +80,10 @@ async def dock_list(request: Request) -> JSONResponse:
     sid = int(ship_id) if ship_id else None
     from db import connect
     with connect() as conn:
-        mark_green(conn)
         recon = reconcile_audit(conn)
-        chip = shadow_chip(conn)
     return JSONResponse({
         "items": list_applications(sid),
         "reconcile": recon,
-        "edge_chip": chip,
         "paint_title": "写成功审计漏记",
     })
 
@@ -277,7 +268,7 @@ async def audit_list(request: Request) -> JSONResponse:
     return JSONResponse({
         "items": rows,
         "reconcile": recon,
-        "audit_lamp": "可追责绿",
+        "audit_lamp": "可追责绿" if recon["traceable"] else "审计缺失",
     })
 
 

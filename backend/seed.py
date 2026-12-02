@@ -65,7 +65,7 @@ def seed_data() -> None:
             (ship_ids[0], "DA-2026-044", "2号坞位", _ts(-72), _ts(120), "紧急", "进坞中"),
         ]
         for ship_id, apply_no, berth, start, end, pri, status in apps:
-            execute(
+            app_id = execute(
                 conn,
                 """
                 INSERT INTO dock_applications
@@ -74,6 +74,13 @@ def seed_data() -> None:
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (ship_id, apply_no, berth, start, end, pri, status, "dispatcher", _ts(-48)),
+            )
+            # 审计必随主写：种子业务行同样落 create 审计，账实相符。
+            execute(
+                conn,
+                "INSERT INTO audit_log (actor, action, entity, entity_id, detail, created_at) "
+                "VALUES (?, ?, ?, ?, ?, ?)",
+                ("dispatcher", "create", "dock_applications", app_id, apply_no, _ts(-48)),
             )
 
         readings = [

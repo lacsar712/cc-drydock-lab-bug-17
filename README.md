@@ -43,3 +43,10 @@ python _smoke_lab_access.py --dir ../cc-drydock-lab
 - `backend/` Starlette 路由、services、seed、db
 - `frontend/` 多页 HTML + `js/pages/*.js`
 - `tests/` 主链与 seed 单测
+
+## 缺陷骨签
+
+- `drydock-bug-17-写成功审计漏记`：进坞申请主表与 `audit_log` 的 `create` 行须在同一事务内落库（审计必随主写）。
+- 读口（进坞列表 `audit_lamp`、审计列表 `audit_lamp`、船名册摘要 `trace_hint`）一律从 `audit_log` 反查可追责性，禁止旁路影子账册或硬编码绿灯。
+- 复现：`pytest tests/test_dd_b_aud_a.py tests/test_dd_b_aud_b.py tests/test_dd_b_aud_c.py tests/test_dd_b_aud_tx.py`（先红后绿）。
+- 并发双请求：`python tests/race_dd_b_aud.py --base http://127.0.0.1:12956`。

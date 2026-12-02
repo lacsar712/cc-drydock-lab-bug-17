@@ -132,3 +132,7 @@ body { margin: 0; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; color:
 .berth-slot-28 { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.5rem; border: 1px dashed var(--border); margin: 0.15rem; }
 .berth-slot-29 { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.5rem; border: 1px dashed var(--border); margin: 0.15rem; }
 .berth-slot-30 { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.5rem; border: 1px dashed var(--border); margin: 0.15rem; }
+.split-two-col { display: flex; gap: 1.25rem; align-items: flex-start; flex-wrap: wrap; }
+.split-col { flex: 1 1 420px; min-width: 320px; }
+.chip { display: inline-block; margin: 0.75rem 0 0 2rem; padding: 0.3rem 0.75rem; border-radius: 999px; background: #eef3f8; color: var(--steel-blue); font-size: 0.85rem; border: 1px solid var(--border); }
+.chip[data-aligned="false"] { background: #fde8e8; color: var(--danger); border-color: #f0c2c2; }

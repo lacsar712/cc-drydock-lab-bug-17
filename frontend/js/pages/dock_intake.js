@@ -22,9 +22,8 @@
         { key: 'detail', label: '明细' },
         { key: 'created_at', label: '时刻' },
       ], items);
-      var chip = document.getElementById('dd-paint-chip');
-      if (chip && payload.reconcile) {
-        chip.textContent = payload.reconcile.chip || '可追责绿';
+      if (window.DD_PAINT_17 && window.DD_PAINT_17.set) {
+        window.DD_PAINT_17.set({ reconcile: payload.reconcile });
       }
     });
   }
@@ -133,5 +132,6 @@
   document.addEventListener('DOMContentLoaded', function () {
     buildForm();
     render();
+    loadAudit();
   });
 })();

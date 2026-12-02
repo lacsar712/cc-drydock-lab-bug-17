@@ -72,6 +72,16 @@ def update_ship_status(ship_id: int, dock_status: str, actor: str) -> dict[str, 
 
 def ship_summary() -> list[dict[str, Any]]:
     with connect() as conn:
+        apps, audits = 0, 0
+        row = fetch_one(conn, "SELECT COUNT(*) AS n FROM dock_applications")
+        apps = int(row["n"]) if row else 0
+        row = fetch_one(
+            conn,
+            "SELECT COUNT(*) AS n FROM audit_log "
+            "WHERE entity='dock_applications' AND action='create'",
+        )
+        audits = int(row["n"]) if row else 0
+        audited = apps == audits
         rows = fetch_all(
             conn,
             """
@@ -80,5 +90,5 @@ def ship_summary() -> list[dict[str, Any]]:
             """,
         )
         for r in rows:
-            r["trace_hint"] = "可追责"
+            r["trace_hint"] = "可追责" if audited else "审计缺失"
         return rows
