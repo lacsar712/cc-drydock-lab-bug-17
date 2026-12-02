@@ -1,0 +1,12 @@
+{
+  "label": "drydock-bug-17",
+  "port": 12956,
+  "login_url": "http://127.0.0.1:12956/login",
+  "http_status": 200,
+  "checks": [
+    "含登录相关文案",
+    "含密码表单线索"
+  ],
+  "passed": true,
+  "checked_at": "2026-12-02T19:22:19+08:00"
+}
